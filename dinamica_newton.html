@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dinámica - Leyes de Newton</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* ====== ESTILOS GENERALES ====== */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f5ff;
+            color: #222;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #1f3a73;
+        }
+
+        p {
+            line-height: 1.5;
+        }
+
+        /* ====== FORMULARIO ====== */
+        .form-section {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .buttons {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-calcular {
+            background: #1f3a73;
+            color: white;
+        }
+
+        .btn-limpiar {
+            background: #999;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        /* ====== RESULTADOS ====== */
+        .resultado, .explicacion, .pasos, .error {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .resultado {
+            background: #e6f4ff;
+            border: 1px solid #b3d7ff;
+        }
+
+        .explicacion {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+        }
+
+        .pasos {
+            background: #fff7e6;
+            border: 1px solid #ffd27f;
+        }
+
+        .error {
+            background: #ffe6e6;
+            border: 1px solid #ff9999;
+            color: #b30000;
+        }
+
+        .formula {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f0f4ff;
+            border-radius: 8px;
+            border: 1px solid #c2cffc;
+            font-family: "Courier New", monospace;
+        }
+
+        /* ====== TABLA ====== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #1f3a73;
+            color: white;
+        }
+
+        /* ====== RESPONSIVO ====== */
+        @media (max-width: 700px) {
+            .form-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Dinámica - Leyes de Newton</h1>
+    <p>
+        Este sitio web educativo aplica la <strong>Segunda Ley de Newton</strong> para calcular la fuerza neta
+        a partir de la masa y la aceleración. El objetivo es que el usuario no solo obtenga un número, sino que
+        comprenda la <strong>fórmula utilizada</strong>, el <strong>procedimiento paso a paso</strong> y la
+        <strong>interpretación física</strong> del resultado.
+    </p>
+
+    <h2>Ingreso de datos</h2>
+    <div class="form-section">
+        <div>
+            <label for="masa">Masa (kg):</label>
+            <input type="number" id="masa" placeholder="Ejemplo: 5">
+        </div>
+        <div>
+            <label for="aceleracion">Aceleración (m/s²):</label>
+            <input type="number" id="aceleracion" placeholder="Ejemplo: 3">
+        </div>
+    </div>
+
+    <div class="buttons">
+        <button class="btn-calcular" onclick="calcularFuerza()">Calcular Fuerza</button>
+        <button class="btn-limpiar" onclick="limpiarCampos()">Limpiar</button>
+    </div>
+
+    <div id="mensajeError" class="error" style="display:none;"></div>
+
+    <div class="formula">
+        <strong>Fórmula utilizada:</strong><br>
+        F = m · a<br>
+        Donde:<br>
+        F = Fuerza neta (N)<br>
+        m = Masa (kg)<br>
+        a = Aceleración (m/s²)
+    </div>
+
+    <div id="resultado" class="resultado" style="display:none;"></div>
+    <div id="pasos" class="pasos" style="display:none;"></div>
+    <div id="explicacion" class="explicacion" style="display:none;"></div>
+
+    <h2>Tabla de datos</h2>
+    <p>Ejemplo de cómo varía la fuerza al cambiar la masa y la aceleración:</p>
+    <table>
+        <thead>
+        <tr>
+            <th>Masa (kg)</th>
+            <th>Aceleración (m/s²)</th>
+            <th>Fuerza (N)</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr><td>2</td><td>1</td><td>2</td></tr>
+        <tr><td>2</td><td>3</td><td>6</td></tr>
+        <tr><td>5</td><td>2</td><td>10</td></tr>
+        <tr><td>5</td><td>4</td><td>20</td></tr>
+        </tbody>
+    </table>
+
+    <p>
+        En esta tabla se observa que la fuerza aumenta cuando aumenta la masa o la aceleración, lo que
+        refleja la relación proporcional establecida por la Segunda Ley de Newton.
+    </p>
+</div>
+
+<script>
+    // ====== FUNCIÓN PRINCIPAL PARA CALCULAR FUERZA ======
+    function calcularFuerza() {
+        // Obtener valores desde los campos de entrada
+        let masa = parseFloat(document.getElementById("masa").value);
+        let aceleracion = parseFloat(document.getElementById("aceleracion").value);
+
+        let mensajeError = document.getElementById("mensajeError");
+        let resultadoDiv = document.getElementById("resultado");
+        let pasosDiv = document.getElementById("pasos");
+        let explicacionDiv = document.getElementById("explicacion");
+
+        // Ocultar mensajes anteriores
+        mensajeError.style.display = "none";
+        resultadoDiv.style.display = "none";
+        pasosDiv.style.display = "none";
+        explicacionDiv.style.display = "none";
+
+        // ====== VALIDACIÓN DE DATOS ======
+        if (isNaN(masa) || isNaN(aceleracion)) {
+            mensajeError.style.display = "block";
+            mensajeError.innerHTML = "Por favor ingresa valores numéricos válidos en ambos campos.";
+            return;
+        }
+
+        if (masa <= 0) {
+            mensajeError.style.display = "block";
+            mensajeError.innerHTML = "La masa debe ser mayor que cero. Revisa el dato ingresado.";
+            return;
+        }
+
+        // La aceleración puede ser positiva o negativa, así que solo verificamos que no sea NaN
+
+        // ====== CÁLCULO DE LA FUERZA ======
+        let fuerza = masa * aceleracion;
+
+        // Mostrar resultado
+        resultadoDiv.style.display = "block";
+        resultadoDiv.innerHTML =
+            "<strong>Resultado:</strong><br>" +
+            "La fuerza neta es: <strong>" + fuerza.toFixed(2) + " N</strong>";
+
+        // ====== DESARROLLO PASO A PASO ======
+        pasosDiv.style.display = "block";
+        pasosDiv.innerHTML =
+            "<strong>Desarrollo paso a paso:</strong><br>" +
+            "1. Se toma la masa ingresada: m = " + masa.toFixed(2) + " kg.<br>" +
+            "2. Se toma la aceleración ingresada: a = " + aceleracion.toFixed(2) + " m/s².<br>" +
+            "3. Se aplica la fórmula F = m · a.<br>" +
+            "4. Se multiplica: F = " + masa.toFixed(2) + " × " + aceleracion.toFixed(2) + ".<br>" +
+            "5. El resultado es: F = " + fuerza.toFixed(2) + " N.";
+
+        // ====== EXPLICACIÓN INTERPRETATIVA ======
+        let interpretacion = "";
+
+        if (aceleracion > 0) {
+            interpretacion = "La fuerza es positiva, lo que indica que el objeto acelera en la misma dirección de la fuerza aplicada.";
+        } else if (aceleracion < 0) {
+            interpretacion = "La fuerza es negativa, lo que indica que el objeto acelera en sentido contrario al movimiento, como cuando se frena.";
+        } else {
+            interpretacion = "La aceleración es cero, por lo tanto la fuerza neta también es cero. El objeto se encuentra en equilibrio dinámico o estático.";
+        }
+
+        explicacionDiv.style.display = "block";
+        explicacionDiv.innerHTML =
+            "<strong>Interpretación física del resultado:</strong><br>" +
+            "Para una masa de " + masa.toFixed(2) + " kg y una aceleración de " + aceleracion.toFixed(2) + " m/s²,<br>" +
+            "la fuerza neta calculada es de " + fuerza.toFixed(2) + " N.<br><br>" +
+            interpretacion;
+    }
+
+    // ====== FUNCIÓN PARA LIMPIAR CAMPOS Y MENSAJES ======
+    function limpiarCampos() {
+        document.getElementById("masa").value = "";
+        document.getElementById("aceleracion").value = "";
+
+        document.getElementById("mensajeError").style.display = "none";
+        document.getElementById("resultado").style.display = "none";
+        document.getElementById("pasos").style.display = "none";
+        document.getElementById("explicacion").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
